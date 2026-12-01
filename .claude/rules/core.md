@@ -74,8 +74,6 @@ Follow the runtime's instruction precedence. Core doctrine owns always-on guaran
 
    Prefer scoped commands during the loop (`pytest path::test`, `go test ./pkg`, `node --test file.test.js`, `terraform validate` in the touched module). Reserve `make test`/full suites for Full-profile changes, before PR/push when available, or when the scoped proof cannot bound the risk.
 
-   Check what required CI jobs validate beyond the local test command. If a quick local check could expose a failure that would force rework, run it before the expensive checks once its inputs are stable. Keep the required final checks. Run independent checks together only when their test resources are isolated.
-
    The hook layer (`agent-dashboard`'s `test-gate`) may block commits unless the repo's pre-commit gate passes — but a hook is a *gate*, not a *guide*. Use the profile to guide implementation, then satisfy the gate at commit/PR time.
 
    Test granularity when TDD applies (full contract: `tdd-guide`):
@@ -143,6 +141,8 @@ Follow the runtime's instruction precedence. Core doctrine owns always-on guaran
    </HARD-GATE>
 
 Coverage goal: **80%+** as an aspiration, not a hard gate. Don't pad tests to hit a number.
+
+For stalled tool calls, expired continuations, or recurring permission-review timeouts, apply `agent-introspection-debugging` before retrying. Establish the operation’s state and preserve evidence of the failing boundary.
 
 ## Decision discipline
 

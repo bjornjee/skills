@@ -113,11 +113,6 @@ Choose ownership from dependencies, uncertainty, and independently verifiable ou
 Explain why the split can succeed. Keep tightly coupled changes together; separate
 files or technical layers alone do not justify separate workers.
 
-When the user asks for a baseline to iterate on, put the first usable version
-through its real entry point. As soon as it works, share what the user can try,
-what that run proved, and which acceptance checks are still open. Continue the
-agreed verification.
-
 Give each worker the relevant original requirements and authorized changes, owned
 paths, reusable capabilities, shared contracts, acceptance evidence, dependencies,
 and local decision authority. Default to one assignment and one completion report.

@@ -56,7 +56,6 @@ Follow the runtime's instruction precedence. Core doctrine owns always-on guaran
      - Full: public APIs, shared state, persistence, auth/security, migrations, concurrency, test/build infrastructure, broad refactors, or unbounded risk. Run the full project gate.
    - **Ownership boundary.** This core doctrine owns the profile taxonomy. Workflow plugins and skills, including agent-dashboard, may require selecting a profile and proof command, but must reference these rules instead of redefining the profile meanings.
    - Prefer scoped commands during the loop (`pytest path::test`, `go test ./pkg`, `node --test file.test.js`, `terraform validate` in the touched module). Reserve `make test`/full suites for Full-profile changes, before PR/push when available, or when the scoped proof cannot bound the risk.
-   - Check what required CI jobs validate beyond the local test command. If a quick local check could expose a failure that would force rework, run it before the expensive checks once its inputs are stable. Keep the required final checks. Run independent checks together only when their test resources are isolated.
    - When TDD applies, the test fails before code and passes after. Show the failing output before writing implementation; show the passing output before refactoring.
    - **One assertion focus per test.** Do not bundle create/get/list/patch/delete into a single test — split into separate `test_*` functions. Failure localization matters.
    - **Cover golden path + edge cases + error paths separately.** Three atomic tests beat one fat test that asserts everything.
@@ -78,6 +77,8 @@ Follow the runtime's instruction precedence. Core doctrine owns always-on guaran
    - **No self-attribution.** No `Co-Authored-By` trailer naming the assistant in commits; no "Generated with" footer in PR bodies. The author is the user — attribution to the tool is noise.
 
 Coverage goal: **80%+** as an aspiration, not a hard gate. Don't pad tests to hit a number.
+
+For stalled tool calls, expired continuations, or recurring permission-review timeouts, apply `agent-introspection-debugging` before retrying. Establish the operation’s state and preserve evidence of the failing boundary.
 
 ## Decision discipline
 
