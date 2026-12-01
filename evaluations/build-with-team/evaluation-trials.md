@@ -81,6 +81,13 @@ corrections and active attention, integration rework, elapsed time, available us
 and messages that changed no decision or artifact. Separate scripted interventions,
 external approval waits, and missing inputs from avoidable corrections.
 
+For session latency, measure from the request to the first usable result and to
+the accepted result. Identify the artifact or proof at each timestamp. A progress
+message alone marks neither. For multi-turn work, report elapsed time inside turns
+and time between turns separately. Record interruptions, missing milestones and
+unexplained gaps. Overlapping worker or tool waits count once on the user's clock.
+Compare matched runs at the same acceptance bar before attributing a speedup.
+
 Evaluate final artifacts without revealing the arrangement where feasible. One pair
 is exploratory: repeat paired runs, vary execution order, and include held-out tasks
 not used to tune the skill, with different structures and domains, before claiming
