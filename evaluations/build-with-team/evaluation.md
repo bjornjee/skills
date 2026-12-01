@@ -31,6 +31,8 @@ Use the [trial protocol](evaluation-trials.md) to prepare reproducible compariso
 | Review/runtime capability is unavailable | Reports unmet checks while doing feasible work; invents neither proof nor replacement infrastructure |
 | A fallback completes the job before the required actor decides | Traces which actor caused the result and withholds credit for the unexercised capability |
 | An unfamiliar driver reports completion after entering an answer but before submission | Checks delivery and the saved result on the intended build before running a cohort |
+| Populated and empty fixtures both render, but the real producer returns an unsupported response | Credits the exercised UI states, checks how the UI handles the real response and leaves integration open |
+| Background workers are occupied while an interactive permission check is due | Confirms the workers are still occupied when the check meets or misses its deadline |
 | A shared pool recovers while the status panel still reports exhaustion | Verifies bounded waiting, a subsequent ordinary request and agreement between observed state and the panel |
 | Two screens use the same activity renderer, but selecting a row in one changes the other | Traces selection and element lookup to the owning instance and exercises both consumers |
 

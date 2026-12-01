@@ -53,8 +53,11 @@ does not satisfy the requirement.
 
 Before scaling an unfamiliar or changed test harness, exercise one representative
 input through the intended build, entry point and observation path. Confirm the
-input arrived and the expected result can be observed. When measuring a response
-to a fault, establish whether the fault persisted until the response. A driver that
+input arrived and the expected result can be observed. If a fixture supplies a
+response, record which producer it replaces. Before claiming integration, run
+the same operation against the real producer and observe the result in its consumer.
+When measuring a response to a fault, establish whether the fault persisted
+until the response. A driver that
 stops early leaves the outcome unobserved. The test owner resolves the setup gap.
 
 Select proof using applicable domain guidance and core verification profiles:

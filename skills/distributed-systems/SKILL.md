@@ -32,7 +32,9 @@ Retry = all four, or don't retry:
 For a pool, worker or network dependency that can stall a user journey, trace
 acquisition, wait bounds and release on success, cancellation and failure. In an
 isolated test, hold the resource or interrupt the dependency while representative
-operations compete. Observe what happens to in-flight work, restore capacity,
+operations compete. If another operation must stay available during contention,
+exercise it against its deadline while the resource is still held.
+Observe what happens to in-flight work, restore capacity,
 then complete a fresh ordinary request. Check preserved work and duplicate effects
 where retries matter. For deployment-specific failures, exercise the dependency
 from the relevant image and network.
