@@ -78,7 +78,7 @@ Follow the runtime's instruction precedence. Core doctrine owns always-on guaran
 
 Coverage goal: **80%+** as an aspiration, not a hard gate. Don't pad tests to hit a number.
 
-For stalled tool calls, expired continuations, or recurring permission-review timeouts, apply `agent-introspection-debugging` before retrying. Establish the operation’s state and preserve evidence of the failing boundary.
+For recurring agent mistakes, apply `correct` to identify the violated invariant and the smallest practical prevention. Check why an existing guard or instruction failed before adding another.
 
 ## Decision discipline
 
