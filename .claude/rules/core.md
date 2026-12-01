@@ -74,7 +74,7 @@ Follow the runtime's instruction precedence. Core doctrine owns always-on guaran
 
    Prefer scoped commands during the loop (`pytest path::test`, `go test ./pkg`, `node --test file.test.js`, `terraform validate` in the touched module). Reserve `make test`/full suites for Full-profile changes, before PR/push when available, or when the scoped proof cannot bound the risk.
 
-   When choosing proof for a PR, compare the applicable required CI jobs with the local gate. Run any missing scoped checks as soon as their inputs are stable and a local equivalent exists. Independent checks can overlap on the same revision when their resources are isolated.
+   Check what required CI jobs validate beyond the local test command. If a quick local check could expose a failure that would force rework, run it before the expensive checks once its inputs are stable. Keep the required final checks. Run independent checks together only when their test resources are isolated.
 
    The hook layer (`agent-dashboard`'s `test-gate`) may block commits unless the repo's pre-commit gate passes — but a hook is a *gate*, not a *guide*. Use the profile to guide implementation, then satisfy the gate at commit/PR time.
 

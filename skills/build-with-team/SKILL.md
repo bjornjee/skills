@@ -114,8 +114,9 @@ Explain why the split can succeed. Keep tightly coupled changes together; separa
 files or technical layers alone do not justify separate workers.
 
 When the user asks for a baseline to iterate on, put the first usable version
-through its real entry point and show the result as soon as it works. Continue
-the agreed verification and refinements from that version.
+through its real entry point. As soon as it works, share what the user can try,
+what that run proved, and which acceptance checks are still open. Continue the
+agreed verification.
 
 Give each worker the relevant original requirements and authorized changes, owned
 paths, reusable capabilities, shared contracts, acceptance evidence, dependencies,

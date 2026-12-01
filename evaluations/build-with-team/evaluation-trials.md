@@ -86,6 +86,10 @@ the accepted result. Identify the artifact or proof at each timestamp. A progres
 message alone marks neither. For multi-turn work, report elapsed time inside turns
 and time between turns separately. Record interruptions, missing milestones and
 unexplained gaps. Overlapping worker or tool waits count once on the user's clock.
+If later evidence reopens the original requirement, record the first claim and
+continue timing until the corrected outcome is verified. Track new scope separately.
+For a change to check order, time the first actionable failure on a failing case
+and final completion on a passing case, with identical required checks in both.
 Compare matched runs at the same acceptance bar before attributing a speedup.
 
 Evaluate final artifacts without revealing the arrangement where feasible. One pair
