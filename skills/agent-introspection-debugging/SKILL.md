@@ -179,4 +179,4 @@ Always provide:
 
 Trace-analysis guidance adapted from pstack’s [trace forensics](https://github.com/cursor/plugins/tree/43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9/pstack/skills/poteto-mode/playbooks/trace-forensics.md)
 and [runtime forensics](https://github.com/cursor/plugins/tree/43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9/pstack/skills/poteto-mode/playbooks/runtime-forensics.md) by Lauren Tan.
-See [MIT license](LICENSE).
+See [MIT license](../correct/LICENSE).

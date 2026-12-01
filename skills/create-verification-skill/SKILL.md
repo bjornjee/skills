@@ -55,4 +55,4 @@ Use maintain-verification-skill to reconcile later changes with source and live
 behavior. Installation, publication and application data changes follow the user's
 authorized scope and runtime permissions.
 
-Adapted from pstack’s [create-verification-skill](https://github.com/cursor/plugins/tree/43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9/pstack/skills/create-verification-skill) by Lauren Tan. See [MIT license](LICENSE).
+Adapted from pstack’s [create-verification-skill](https://github.com/cursor/plugins/tree/43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9/pstack/skills/create-verification-skill) by Lauren Tan. See [MIT license](../correct/LICENSE).

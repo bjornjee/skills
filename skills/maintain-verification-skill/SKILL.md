@@ -35,4 +35,4 @@ Reuse repository review and publication procedures for authorized changes.
 Maintenance scope does not authorize altering product code, sending private evidence
 to external services or removing unrelated resources.
 
-Adapted from pstack’s [maintain-verification-skill](https://github.com/cursor/plugins/tree/43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9/pstack/skills/maintain-verification-skill) by Lauren Tan. See [MIT license](LICENSE).
+Adapted from pstack’s [maintain-verification-skill](https://github.com/cursor/plugins/tree/43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9/pstack/skills/maintain-verification-skill) by Lauren Tan. See [MIT license](../correct/LICENSE).

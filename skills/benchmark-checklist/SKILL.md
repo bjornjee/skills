@@ -41,4 +41,4 @@ with the result. State unavailable evidence. A localized improvement establishes
 only its measured scope. Retain raw runs and use matched workloads before
 attributing a whole-session improvement to a change.
 
-Adapted from pstack’s [benchmark-checklist](https://github.com/cursor/plugins/tree/43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9/pstack/skills/benchmark-checklist), [principle-explain-the-number](https://github.com/cursor/plugins/tree/43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9/pstack/skills/principle-explain-the-number) by Lauren Tan. See [MIT license](LICENSE).
+Adapted from pstack’s [benchmark-checklist](https://github.com/cursor/plugins/tree/43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9/pstack/skills/benchmark-checklist), [principle-explain-the-number](https://github.com/cursor/plugins/tree/43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9/pstack/skills/principle-explain-the-number) by Lauren Tan. See [MIT license](../correct/LICENSE).

@@ -82,4 +82,4 @@ does not itself authorize implementation or contacting the original authors.
 
 Adapted from pstack’s [why](https://github.com/cursor/plugins/tree/43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9/pstack/skills/why) by Lauren Tan.
 Local guidance retains scoped evidence gathering and the active runtime’s authority.
-See [MIT license](LICENSE).
+See [MIT license](../correct/LICENSE).

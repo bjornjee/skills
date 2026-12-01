@@ -38,4 +38,4 @@ After authorized edits, verify packaging and review representative good and bad
 decisions. Label decision probes separately from executed application proof.
 Report changes, actual verification and preventive effects that remain untested.
 
-Adapted from pstack’s [reflect](https://github.com/cursor/plugins/tree/43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9/pstack/skills/reflect), [correct](https://github.com/cursor/plugins/tree/43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9/pstack/skills/correct) by Lauren Tan. See [MIT license](LICENSE).
+Adapted from pstack’s [reflect](https://github.com/cursor/plugins/tree/43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9/pstack/skills/reflect), [correct](https://github.com/cursor/plugins/tree/43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9/pstack/skills/correct) by Lauren Tan. See [MIT license](../correct/LICENSE).

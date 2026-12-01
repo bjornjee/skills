@@ -33,4 +33,4 @@ behavior requires execution through its actual entry point.
 
 Adapted from pstack's [hillclimb](https://github.com/cursor/plugins/tree/43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9/pstack/skills/poteto-mode/playbooks/hillclimb.md)
 and [eval](https://github.com/cursor/plugins/tree/43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9/pstack/skills/poteto-mode/playbooks/eval.md) by Lauren Tan.
-See [MIT license](../LICENSE).
+See [MIT license](../../correct/LICENSE).
