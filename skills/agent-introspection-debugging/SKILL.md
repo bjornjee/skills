@@ -86,6 +86,14 @@ elapsed time alongside the tool’s reported runtime. A requested timeout may co
 only one stage; check which stage reported failure. Missing timestamps leave the
 cause open. Continue independent authorized work while a genuine dependency runs.
 
+For a captured trace, identify its format and clock or event schema. Reduce large
+artifacts to a queryable table or call tree with stable source identities. Attribute
+dominant spans to functions, waits or lifecycle stages using the artifact's symbols
+and timestamps. Resolve missing symbols or report the limit. Use paired captures to
+test a causal claim. For a live symptom, capture a profile or correlated lifecycle
+events at the failing surface before proposing a fix. Collection and instrumentation
+stay within the authorized environment.
+
 ### Phase 3: Contained Recovery
 
 Recover with the smallest action that changes the diagnosis surface.
@@ -168,3 +176,7 @@ Always provide:
 - the root-cause hypothesis
 - the recovery action
 - the evidence that the situation is now better or still blocked
+
+Trace-analysis guidance adapted from pstack’s [trace forensics](https://github.com/cursor/plugins/tree/43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9/pstack/skills/poteto-mode/playbooks/trace-forensics.md)
+and [runtime forensics](https://github.com/cursor/plugins/tree/43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9/pstack/skills/poteto-mode/playbooks/runtime-forensics.md) by Lauren Tan.
+See [MIT license](LICENSE).

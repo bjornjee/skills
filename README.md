@@ -45,11 +45,13 @@ Both plugins package the actual root `skills/` directory. No escaping symlink or
 | `/agentic-engineering` | Eval-first execution, decomposition, model routing, and inter-agent trust boundaries |
 | `/ai-ml-patterns` | Eval-first AI/ML engineering — RAG, finetune-vs-RAG-vs-prompt, injection defense (lockstep copy of the `ai-ml.md` rule) |
 | `/api-design` | Resource modeling, pagination, error envelopes, versioning, idempotency |
+| `/benchmark-checklist` | Validate performance measurements, completed work, limiting resources, and user-visible impact |
 | `/blender-render` | Render Blender scenes with fast previews, editable milestones, and visual verification |
 | `/build-with-team` | Evidence-backed architecture, capability proof, native delegation, and independent acceptance review |
 | `/context-management` | When to compact + auditing what consumes the context window |
 | `/correct` | Prevent demonstrated recurring agent mistakes with scoped structural fixes or executable guards |
 | `/create-linear-issue` | Create and verify one Linear implementation issue from a repository-bound task contract |
+| `/create-verification-skill` | Generate and exercise a project-owned application verification procedure |
 | `/data-modeling` | Constraint-first schemas, query-shape indexing, expand/contract migrations, tenancy |
 | `/design-presentations` | Design editable decks with user-directed modes, styles, templates, and visual QA |
 | `/distributed-systems` | Idempotent consumers, retry discipline, outbox, poison messages, backpressure |
@@ -59,11 +61,13 @@ Both plugins package the actual root `skills/` directory. No escaping symlink or
 | `/golang-patterns` | Go concurrency, context discipline, module boundaries, reliability |
 | `/golang-testing` | Go integration/race/parallel testing beyond the basics |
 | `/incident-response` | Mitigate-first incident handling, severity ladder, blameless postmortems |
+| `/maintain-verification-skill` | Reconcile verification instructions with source and live application behavior |
 | `/mcp-server-patterns` | MCP servers — tool-description engineering, error contracts, sandboxing |
 | `/observability` | Structured-log contracts, RED metrics, trace propagation, SLO-first alerting |
 | `/ponytail` | Forces the laziest solution that actually works (YAGNI, stdlib-first) |
 | `/python-patterns` | Python style, typing, concurrency, and tooling conventions (lockstep copy of the `python.md` rule) |
 | `/react-native-patterns` | React Native engineering + worktree isolation (lockstep copy of the `react-native.md` rule) |
+| `/reflect` | Extract durable session lessons and propose scoped updates to their existing skill owners |
 | `/regex-vs-llm-structured-text` | Decision framework for choosing between regex and LLM for parsing |
 | `/search-first` | Research-before-coding workflow with supply-chain checks |
 | `/security-design` | Design-time security — threat modeling, secrets, authn/z placement |

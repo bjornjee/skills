@@ -12,8 +12,9 @@ intervention proportional to the demonstrated failure.
 ## Establish the mistake
 
 Start with the user's examples, failing output, review feedback, or selected
-changes. Identify the violated invariant and the shared cause. Cite the concrete
-occurrences; distinguish demonstrated recurrence from a suspected pattern. When
+changes. Identify the violated invariant and the shared cause. A repeated class
+needs more than one concrete occurrence. Cite those occurrences and distinguish
+demonstrated recurrence from a suspected pattern. When
 evidence is missing, inspect the relevant files and a bounded slice of their
 history, not every session or repository artifact.
 
@@ -77,5 +78,6 @@ Briefly report the mistake and evidence, the intervention and why it fits, the
 checks actually run, and any remaining ways the mistake can occur. Keep proposed
 work distinct from implemented and verified work.
 
-Adapted from [pstack's `correct`](https://github.com/cursor/plugins/tree/d457567332aa6989e753ea289f30ea2bfbc80bc0/pstack/skills/correct)
-by Lauren Tan (MIT).
+Adapted from pstack’s [correct](https://github.com/cursor/plugins/tree/43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9/pstack/skills/correct) by Lauren Tan.
+Local guidance retains scoped evidence gathering and the active runtime’s authority.
+See [MIT license](LICENSE).
