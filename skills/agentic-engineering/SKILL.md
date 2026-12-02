@@ -21,6 +21,10 @@ Use this skill for engineering workflows where AI agents perform most implementa
 3. Execute implementation.
 4. Re-run evals and compare deltas.
 
+For sustained measured improvement or a comparison of skill/prompt variants, use
+[improvement trials](references/improvement-trials.md). It covers qualified harnesses,
+controlled changes, blinded outcomes and stopping conditions.
+
 ## Task Decomposition
 
 Apply the 15-minute unit rule:

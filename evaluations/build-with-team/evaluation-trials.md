@@ -81,6 +81,32 @@ corrections and active attention, integration rework, elapsed time, available us
 and messages that changed no decision or artifact. Separate scripted interventions,
 external approval waits, and missing inputs from avoidable corrections.
 
+For session latency, measure from the request to the first usable result and to
+the accepted result. Identify the artifact or proof at each timestamp. A progress
+message alone marks neither. For multi-turn work, report elapsed time inside turns
+and time between turns separately. Record interruptions, missing milestones and
+unexplained gaps. Overlapping worker or tool waits count once on the user's clock.
+If later evidence reopens the original requirement, record the first claim and
+continue timing until the corrected outcome is verified. Track new scope separately.
+Group interactive requests, scheduled monitoring and resumed work by their recorded
+trigger before computing latency distributions. Pair events with full session and
+call identifiers, record unmatched or repeated events, and retain interrupted work
+outside the completed-turn distribution. Task results can span multiple turns.
+
+For tool stalls, preserve dispatch, available executor start/finish, permission
+review, result receipt and session state. Compare reported runtime with elapsed
+time; missing stages remain unknown. Use available host sleep/wake evidence with its
+timezone and retention limits. Overlapping calls and background server lifetimes
+cannot be summed as blocking work. Call counts and context size alone do not establish
+serial execution or a cause of delay. Record model, effort and cache usage when
+testing changes to those settings.
+
+Include a delayed result after a completed operation, an expired continuation, and
+a permission-review timeout in recovery trials. Verify the operation's final state
+and whether a retry duplicated its effect. A successful recovery must satisfy the
+original acceptance checks within the same authority.
+Compare matched runs at the same acceptance bar before attributing a speedup.
+
 Evaluate final artifacts without revealing the arrangement where feasible. One pair
 is exploratory: repeat paired runs, vary execution order, and include held-out tasks
 not used to tune the skill, with different structures and domains, before claiming

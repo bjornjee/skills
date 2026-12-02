@@ -78,6 +78,8 @@ Follow the runtime's instruction precedence. Core doctrine owns always-on guaran
 
 Coverage goal: **80%+** as an aspiration, not a hard gate. Don't pad tests to hit a number.
 
+For session retrospectives, use `reflect` to select durable lessons and their existing skill owners. For recurring agent mistakes, apply `correct` to identify the violated invariant and the smallest practical prevention. Check why an existing guard or instruction failed before adding another. Use `benchmark-checklist` when selecting or reporting a measured performance improvement.
+
 ## Decision discipline
 
 Before implementing CI, automation, agent workflows, security-sensitive code, or user-visible generated output, define the decision frame explicitly:

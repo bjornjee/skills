@@ -80,5 +80,6 @@ If the question precedes a code change, translate the findings into concise
 constraints are documented and which still need validation; the investigation
 does not itself authorize implementation or contacting the original authors.
 
-Adapted from [pstack's `why`](https://github.com/cursor/plugins/tree/d457567332aa6989e753ea289f30ea2bfbc80bc0/pstack/skills/why)
-and its epistemics and synthesis guidance by Lauren Tan (MIT).
+Adapted from pstack’s [why](https://github.com/cursor/plugins/tree/43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9/pstack/skills/why) by Lauren Tan.
+Local guidance retains scoped evidence gathering and the active runtime’s authority.
+See [MIT license](../correct/LICENSE).
