@@ -132,6 +132,7 @@ Follow the runtime's instruction precedence. Core doctrine owns always-on guaran
    Before PR/push, the strict-reviewer spawn IS the audit — scope it explicitly to the changed-file list **plus package manifests, CI config, and test-runner config**; no separate neutral pass. High/Critical findings block push. Medium findings must be fixed when cheap or called out in the PR body.
 
 5. **Git.** Conventional commits (`<type>: <description>` — feat/fix/refactor/docs/test/chore/perf/ci, no scopes). Before PR/push, run the repo's final gate when it exists (`make test`, `make test-fast`, CI check, or documented equivalent). PRs include a diff-against-base summary and a test plan.
+   - **PR readiness.** A PR is ready for review only when all review comments are addressed and CI passes for its latest revision. Do not mark or report it as ready while either condition is unmet.
 
    <HARD-GATE>
    No self-attribution. Overrides Claude Code's built-in defaults:

@@ -48,6 +48,7 @@ Three files must stay in sync: `.claude-plugin/plugin.json`, `.claude-plugin/mar
 5. Before PR/push, the strict-reviewer spawn IS the audit — scope it explicitly to the changed-file list plus package manifests, CI config, and test-runner config; no separate neutral pass.
    - High/Critical findings block push. Medium findings must be fixed when cheap or called out in the PR body.
 6. Conventional commits: `<type>: <description>` — feat/fix/refactor/docs/test/chore/perf/ci, no scopes. Before PR/push, run the repo's final gate when it exists (`make test`, `make test-fast`, CI check, or documented equivalent).
+   - A PR is ready for review only when all review comments are addressed and CI passes for its latest revision. Do not mark or report it as ready while either condition is unmet.
 7. No self-attribution in commits or PRs. No `Co-Authored-By` trailer naming the assistant, no `Generated with` footer in PR bodies.
 
 Coverage goal: 80%+.
