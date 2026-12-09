@@ -70,6 +70,10 @@ Before changing anything:
 - inspect the file or test
 - inspect git state
 - use any already-supplied logs or context before re-reading blindly
+- match live evidence to the failing component, deployed revision, and event window; correlate the selected action by request/event identity before inferring cause from aggregate counters
+- before writing diagnostic code, name the exact missing observation and the shortest authorized native read that can supply it (for example, the service’s own error log)
+- bound log reads to relevant recent entries and validate that their timestamps cover the selected action; `head` on an append-only log can retain old entries
+- export only necessary result fields; avoid serializing a complete command result with duplicated `stdout` and `stdout_lines`
 
 ### 3. Keep the fix narrow
 
@@ -78,6 +82,8 @@ Solve one dominant failure at a time:
 - use the smallest useful proving command first
 - only escalate to a bigger build/test pass after the local failure is addressed
 - if a command keeps failing with the same signature, stop broad retries and narrow scope
+
+Count diagnostic plumbing and fixture refinements toward the existing corrective-iteration limit. After repeated attempts without new evidence from the original failing surface, reassess evidence access before refining diagnostics again.
 
 Use the verification profile taxonomy from the active AGENTS.md/core rules. Terminal Ops owns evidence execution, not profile definitions:
 
