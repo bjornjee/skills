@@ -10,7 +10,7 @@ Use this skill for engineering workflows where AI agents perform most implementa
 ## Operating Principles
 
 1. Define completion criteria before execution.
-2. Decompose work by dependencies and independently verifiable outcomes.
+2. Decompose work into agent-sized units.
 3. Route model tiers by task complexity.
 4. Measure with evals and regression checks.
 
@@ -27,10 +27,10 @@ controlled changes, blinded outcomes and stopping conditions.
 
 ## Task Decomposition
 
-Choose units by dependency and verification boundaries:
-- each unit has a clear done condition and a named dominant risk
-- coupled changes stay with one owner; time estimates and desired agent count do not determine ownership
-- parallel units can finish and verify without inventing shared decisions
+Apply the 15-minute unit rule:
+- each unit should be independently verifiable
+- each unit should have a single dominant risk
+- each unit should expose a clear done condition
 
 ## Model Routing
 

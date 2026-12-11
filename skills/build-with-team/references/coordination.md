@@ -35,10 +35,9 @@ assignment document is unnecessary. Workers are not alone in the checkout; prese
 others' changes and route ownership conflicts to the coordinator.
 
 Default to one assignment and one concise current-state completion report: changes,
-proof, and open issues. Reuse that handoff; refresh only facts affected by owner
-completion, relevant activity, or an authorized monitoring interval. Avoid repeated
-full-history or unchanged status/comment fetches; retain authorized monitoring and
-fresh final head, comment/review-thread, and required CI checks. Do not relay routine
+proof, and open issues. Reuse that handoff; refresh relevant facts on owner completion,
+relevant activity, or authorized monitoring intervals. Avoid full-history reloads on
+each check; retain fresh final head, comment/review-thread, and required CI checks. Do not relay routine
 acknowledgments or peer debate. Escalate only a blocker, required out-of-scope change,
 or evidence invalidating the assignment; include a recommended resolution and
 continue unaffected work.
