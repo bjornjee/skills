@@ -42,7 +42,10 @@ recommended resolution and continue unaffected work.
 If clarification repeats, fix the assignment rather than repeating messages. If
 ownership overlaps or a worker fails, inspect partial work and confirm the old
 writer has stopped before reassigning. Reorganize when evidence changes dependencies;
-do not preserve a team arrangement for its own sake.
+do not preserve a team arrangement for its own sake. When owners repeatedly wait
+on each other's edits or neither change can pass independently, consolidate the
+connected work under one implementation owner; retain real operational authority
+boundaries. Do not add a coordinator or status round to manage the avoidable split.
 
 ## Integrate evidence
 
@@ -68,11 +71,20 @@ claims separate. Record a rejected candidate or missing input honestly; never
 replace the quality target with an easier metric. An incomplete requirement remains
 open unless the user explicitly authorizes its deferral.
 
+Report progress against the requested outcome: demonstrated behavior, the exact
+remaining gap, its owner, and the next action. Distinguish source accepted, deployed,
+and live boundary verified; neither a merge nor a successful deployment proves the
+connection works. Keep the current handoff concise and link historical evidence
+instead of replaying it. Routine polling and owner acknowledgments need no new
+assignment or user-facing update.
+
 ## Review and accept
 
-At a stable integrated behavior-changing milestone, the coordinator launches three
-separate read-only reviewers. Give each the same revision or frozen diff, changed
-scope, original requirements, authorized changes, relevant decisions, and proof.
+Use the main skill's review scope: three separate read-only reviewers for a stable
+Full-profile integrated milestone; one reviewer covering all three concerns for a
+Targeted change; proportional review for docs-only/mechanical changes. Give reviewers
+the same revision or frozen diff, changed scope, original requirements, authorized
+changes, relevant decisions, and proof.
 Include unresolved assumptions and capability limits. Disable conversation-history
 inheritance and withhold other reviewers' findings and the implementation narrative.
 Do not use an agent-authored brief as the sole authority for scope.
@@ -87,7 +99,7 @@ Each may challenge weakened requirements, simulated capabilities presented as re
 or unsupported completion claims. Simplicity is not a count of files or interfaces:
 removing a needed boundary and introducing a speculative framework can both fail it.
 Use the applicable strict language reviewer for correctness rather than automatically
-adding a fourth reviewer. Preserve additional core/project checks. With limited
+adding another reviewer. Preserve additional core/project checks. With limited
 slots, run reviews sequentially without sharing findings between reviewers.
 
 Require evidence, consequence, and a concrete correction. Allow no findings; reviewer

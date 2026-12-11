@@ -9,10 +9,15 @@ The current task owns the integrated outcome. Use one coordinator and at most on
 delegation level; the coordinator may implement everything when work is coupled.
 For requests about this framework, work on the framework, not an invented application.
 
-Use the checkpoints below to decide what may proceed. They are not five documents
-or approval meetings. Reuse established evidence in existing repositories; revisit
-only decisions affected by the change. Return to an earlier checkpoint when new
-evidence invalidates it.
+Match the workflow to the deliverable. An explanation, diagram, or read-only review
+is not an implementation project: use supplied context and narrowly inspect missing
+facts, then return the artifact directly. Do not start workers, builds, acceptance
+reviews, or a new architecture approval cycle solely to explain an existing design.
+Label a proposed design as proposed rather than claiming it is deployed.
+
+For implementation, use the checkpoints below to decide what may proceed. They are
+not five documents or approval meetings. Reuse established evidence; revisit only
+decisions invalidated by new evidence.
 
 ## 1. Establish the outcome
 
@@ -47,10 +52,11 @@ none can. Missing technical inputs never authorize replacing the required outcom
 For a new application or consequential redesign, read the
 [architecture guidance](references/architecture.md). Present the responsibilities,
 reuse decisions, important contracts, alternatives, and uncertain assumptions, with
-the first slice that can test them. Include a responsibility/data-flow diagram;
-prefer ImageGen unless the user requests another format, and verify its labels and
-relationships against the written decisions. If unavailable, explain and provide
-a readable text diagram. Ordinary local changes need no new architecture ceremony.
+the first slice that can test them. Use Mermaid for a simple responsibility/data-flow
+diagram, or plain text when Mermaid is unavailable. Use image generation when the
+user requests it or the deliverable needs an illustrated visual; do not add it as
+a second rendering step by default. Verify labels and relationships against the
+written decisions. Ordinary local changes need no new architecture ceremony.
 
 Resolve user-owned tradeoffs and obtain architecture agreement before dependent
 implementation; reuse agreement already given. Approval authorizes autonomous delivery
@@ -93,6 +99,11 @@ implementation around it. Specify representative inputs, independently justified
 expected outcomes, acceptance criteria, and a budget or stopping condition.
 Apply the relevant domain guidance; distinguish capability evidence from workflow
 fixtures. Synthetic examples and passing unit tests do not establish domain accuracy.
+For integrations, first trace the intended application, real request path, telemetry
+source, and controlled resource. A convenient fixture is reusable only for the
+boundaries it actually exercises. If the harness targets another application or
+cannot meet the acceptance window, report that mismatch before expanding product
+code, infrastructure, or permissions to fit it.
 
 Demonstrate requested architectural properties through a relevant change or consumer:
 evaluate a tunable capability outside the server, substitute its implementation,
@@ -134,10 +145,11 @@ contracts; handoff acknowledgments do not establish integration.
 
 ## 5. Accept the outcome
 
-At an integrated behavior-changing milestone, obtain three independent read-only
-reviews: correctness, quality, and simplicity. Follow the
-[review procedure](references/coordination.md#review-and-accept); docs-only and mechanical
-changes use proportional review. Supply original requirements and explicitly authorized
+At a Full-profile integrated milestone, obtain three independent read-only reviews:
+correctness, quality, and simplicity. For Targeted changes, one independent reviewer
+covers all three concerns; docs-only and mechanical changes use proportional review.
+Follow the [review procedure](references/coordination.md#review-and-accept). Preserve
+additional core/project gates. Supply original requirements and explicitly authorized
 changes alongside the brief, the same implementation snapshot, and proof artifacts.
 Reviewers may challenge the coordinator's interpretation of scope. Agreement does
 not substitute for acceptance evidence. Resolve findings and verify affected fixes
