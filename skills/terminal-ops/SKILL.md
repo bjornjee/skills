@@ -80,6 +80,10 @@ Before changing anything:
 Solve one dominant failure at a time:
 
 - use the smallest useful proving command first
+- before an expensive proof, check its declared fixture, target, credential and
+  environment prerequisites; a missing prerequisite leaves proof unassessed, not
+  passed or a demonstrated product defect. Repair it within authority and rerun
+  the unchanged gate
 - only escalate to a bigger build/test pass after the local failure is addressed
 - if a command keeps failing with the same signature, stop broad retries and narrow scope
 

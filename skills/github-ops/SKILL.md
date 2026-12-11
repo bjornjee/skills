@@ -34,7 +34,8 @@ gh issue comment <n> --body "Thanks — could you share reproduction steps?"
 Keep one concise current snapshot per repository, PR, and head in the existing
 handoff: observed head, review/comment disposition, required CI, and when each was
 checked. Coalesce duplicate reads within an inspection pass; batch independent
-checks and reuse fields already returned by native tools. Retrieve complete
+checks and reuse fields already returned by native tools. For status, request only
+needed metadata fields; fetch diffs only for code inspection. Retrieve complete
 paginated comments/threads when their contents are needed; do not reload unchanged
 full history just to repeat a status.
 
@@ -48,12 +49,19 @@ absence; say what remains unassessed.
 Before declaring ready or merging, freshly verify the current head, all PR comments
 and review threads, and current required CI against that head. Address every
 comment; missing, pending, cancelled, or unsuccessful required checks block
-readiness. If the head changes during inspection, refresh affected evidence.
-Apply repository conventions and age-based rules only within authorized scope.
+readiness. A successful workflow run is not the required-check inventory, and
+review approval is not evidence that every comment/thread is addressed. Verify
+coverage before treating an empty or partial response as clear. If native tooling
+reports no required checks, inspect the full current rollup against repository-declared
+gates; that response is not a pass. If the head changes during inspection, refresh
+affected evidence. Apply repository conventions and age-based rules only within
+authorized scope.
 
 ```bash
-gh pr checks <n>                          # CI state
-gh pr view <n> --json mergeable,reviewDecision,updatedAt
+# One metadata snapshot; comments/threads still need their own complete inspection.
+gh pr view <n> -R <owner/repo> --json headRefOid,mergeable,reviewDecision,statusCheckRollup,updatedAt
+# During authorized CI-only monitoring, watch check state without reloading history.
+gh pr checks <n> -R <owner/repo> --watch
 ```
 
 ### Stale maintenance (when authorized)
