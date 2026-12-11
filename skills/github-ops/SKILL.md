@@ -31,9 +31,25 @@ gh issue comment <n> --body "Thanks — could you share reproduction steps?"
 
 ## PR management
 
-For the selected PR, review CI status, mergeability, relevant activity, and
-tests/conventions. Apply the repository's age-based rules within an authorized
-maintenance scope.
+Keep one concise current snapshot per repository, PR, and head in the existing
+handoff: observed head, review/comment disposition, required CI, and when each was
+checked. Coalesce duplicate reads within an inspection pass; batch independent
+checks and reuse fields already returned by native tools. Retrieve complete
+paginated comments/threads when their contents are needed; do not reload unchanged
+full history just to repeat a status.
+
+During authorized CI-only monitoring, poll bounded check/run state and available
+activity metadata. Refresh affected review/comment state on relevant activity,
+owner completion, a user feedback query, mutation/new head, or the final readiness
+pass. Honor requests that also require monitoring reviews. Without a reliable
+activity signal, retained review state is last observed, not fresh evidence of
+absence; say what remains unassessed.
+
+Before declaring ready or merging, freshly verify the current head, all PR comments
+and review threads, and current required CI against that head. Address every
+comment; missing, pending, cancelled, or unsuccessful required checks block
+readiness. If the head changes during inspection, refresh affected evidence.
+Apply repository conventions and age-based rules only within authorized scope.
 
 ```bash
 gh pr checks <n>                          # CI state

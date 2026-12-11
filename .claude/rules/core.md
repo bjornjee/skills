@@ -52,13 +52,13 @@ Follow the runtime's instruction precedence. Core doctrine owns always-on guaran
    - "`Explore` is overkill for one question."
    - You're about to write code without having read the existing entry point.
 
-2. **Plan.** State affected paths, execution context (path class, caller, frequency, and what blocks), scale shape, verification profile, reversibility, and the three blast radii before editing. For nontrivial implementation (multiple affected files, competing approaches, or unclear requirements), use `EnterPlanMode` and `ExitPlanMode` to present the plan and obtain agreement before implementation. A hidden `Plan` agent is not this user-visible workflow. An already-approved concrete proposal authorizes its reversible implementation without re-entering plan mode or requesting the same approval again. If the user requests plan mode, use it. Read-only audits do not imply edits. Ask only for unresolved material choices or irreversible actions not already authorized.
+2. **Plan.** State a brief approach, affected paths, and proof before editing. For unresolved material tradeoffs, unclear requirements, or consequential architecture, use `EnterPlanMode` and `ExitPlanMode` to present the plan and obtain agreement before implementation. Clear, authorized reversible work within established contracts proceeds directly; file count alone does not require a separate planning workflow. A hidden `Plan` agent is not this user-visible workflow. An already-approved concrete proposal authorizes its reversible implementation without re-entering plan mode or requesting the same approval again. If the user requests plan mode, use it. Read-only audits do not imply edits. Ask only for unresolved material choices or irreversible actions not already authorized. For runtime changes, identify execution context (path class, caller, frequency, and what blocks), scale shape, verification profile, reversibility, and the three blast radii.
 
    - **Assumptions.** State assumptions that materially affect the result. Resolve choices within delegated authority; ask only when a decision affecting scope, correctness, or reversibility exceeds it.
    - **Success criteria.** Translate the request into observable success criteria and identify how each will be verified before implementation.
 
    <HARD-GATE>
-   Do not begin nontrivial implementation without an agreed plan. Use the plan-mode workflow above unless a concrete proposal is already approved.
+   Obtain required agreement on material tradeoffs, unclear requirements, or consequential architecture before dependent implementation. Use the plan-mode workflow above unless a concrete proposal is already approved.
    </HARD-GATE>
 
    Red flags: "I'll plan as I go" and "I already explored, that counts as planning." Research supplies evidence; it does not replace agreement on the approach.
@@ -148,7 +148,7 @@ For session retrospectives, use `reflect` to select durable lessons and their ex
 
 ## Decision discipline
 
-Before implementing CI, automation, agent workflows, security-sensitive code, or user-visible generated output, define the decision frame explicitly:
+When adding or changing execution authority, ownership boundaries, or failure behavior in CI, automation, agent workflows, security-sensitive code, or generated-output publishing, define the affected decisions below. Reuse established decisions for local fixes and routine outputs:
 
 - **Execution authority.** What code runs, where it runs, with which credentials/permissions, and which source revision it is allowed to execute from.
 - **Ownership boundaries.** Which layer owns orchestration, deterministic logic, AI synthesis, persistence, publishing, cleanup, and error handling.
@@ -183,7 +183,7 @@ Spawn without waiting for the user to ask:
 | Trigger | Agent / tool | Source |
 |---|---|---|
 | Codebase research / multi-area search before planning | `Explore` | Claude Code built-in |
-| Nontrivial implementation without an already-approved concrete proposal, or user requests plan mode | `EnterPlanMode` / `ExitPlanMode` per Phase 2 | Claude Code built-in |
+| Implementation requiring agreement under Phase 2, or user requests plan mode | `EnterPlanMode` / `ExitPlanMode` per Phase 2 | Claude Code built-in |
 | New feature, bug fix, or refactor (any stack) | `tdd-guide` proportional-proof guide | bjornjee-skills |
 | Go file edited | `go-reviewer-strict` | bjornjee-skills |
 | Python file edited | `python-reviewer-strict` | bjornjee-skills |
