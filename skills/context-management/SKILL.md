@@ -19,7 +19,15 @@ If context pressure warrants compaction, prefer a logical phase boundary. These 
 | Mid-implementation | No | Losing variable names, paths, and partial state is costly |
 | After a failed approach | Consider | Preserve what failed and why so the next attempt does not repeat it |
 
-What the runtime retains or summarizes varies. Files and git state persist, but reloading them and preserving conversational constraints are separate responsibilities. Before compacting, preserve the active request, accepted decisions, constraints, evidence, failed approaches, and next step in the runtime's supported handoff mechanism. Use `/compact <focus message>` when that command is available.
+What the runtime retains or summarizes varies. Preserve the active request, accepted
+decisions, constraints, evidence references, failed approaches, and next step in one
+current-state handoff before compacting. On a follow-up or status request, start
+from that handoff and retrieve missing or changed facts, rather than re-injecting
+full transcripts or logs. Reopen original evidence when the handoff is stale,
+conflicting, or insufficient for a required fresh check; retain original
+requirements and approvals. Files and git state persist, but do not replace those
+constraints. Use `/compact <focus message>` only when available and context pressure
+warrants it; a routine reply does not itself require compaction.
 
 ## Optional reminder hook
 

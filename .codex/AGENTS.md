@@ -11,9 +11,6 @@ Follow the runtime's instruction precedence. Core doctrine owns always-on guaran
 ## First principles (what to value)
 
 - **KISS.** Simplest thing that works. No premature abstraction. Three clear lines beat one extracted helper.
-  - Don't introduce a service layer for in-memory CRUD. Routes calling a store directly is fine until the logic warrants extraction.
-  - Don't create a custom exception class when `HTTPException(404)` (or the equivalent in your framework) already does the job.
-  - Don't add `ruff`, `mypy`, `pre-commit`, `Makefile`, or CI configs unless the brief asks. Add them when you actually need them.
   - Simple must still be bounded under the real workload. Prefer direct code, but do not confuse fewer lines with acceptable cost.
 - **DRY.** Shared logic in shared packages. Constants/types defined once and imported. Copy-paste means extract.
 - **No just-in-case code.** No feature flags, backwards-compat shims, or fallbacks unless tied to an explicit migration.
@@ -40,9 +37,11 @@ Follow the runtime's instruction precedence. Core doctrine owns always-on guaran
 
 ## Workflow phases (in what order)
 
+**Task scope.** For simple explanations, status replies, or settled design redraws, reuse supplied current decisions and verify only missing or stale facts. Return the requested artifact; revisit design only if requested or invalidated by new evidence. Requested code reviews and new or consequential architecture follow their applicable workflows and gates. Apply relevant skill guidance; keep read-only work read-only. Follow the applicable skill and requested diagram format. Reuse an already-authorized, supported per-task reasoning profile; otherwise answer directly with current settings. Do not ask for new approval for routine replies or silently change models or global settings. Preserve all applicable review, CI, safety, and approval gates.
+
 0. **Worktree.** Any code-modifying task beyond a single-line fix runs in a git worktree — never on the source branch. If the current checkout is already a linked worktree, including one managed by the Codex app, reuse it and never create a nested worktree. Otherwise, derive the path from the source checkout: `<workspace>/<repo>` maps to `<workspace>/worktrees/<repo>/<name>`. From the source checkout, create it with separate commands: `mkdir -p "../worktrees/<repo>"`, then `git worktree add -b <type>/<name> "../worktrees/<repo>/<name>" <discovered-default-branch>`. The folder uses the branch leaf (`chore/example` → `<repo>/example`) to match the agent-dashboard layout. Read-only audits and advice do not require a worktree and never imply permission to edit or commit. Discover the repository’s default branch instead of assuming `main`. Do not edit or stage changes beyond a single-line fix in the source checkout. An authorized single-line fix may use the source checkout unless project instructions require isolation.
-1. **Research.** Search the existing repo, library docs, and package registries before writing anything new. For dependency-specific work, use `search-first` to check installed library skills and the applicable official documentation. Output: a one-line "what already exists" answer.
-2. **Plan.** State the approach and obtain agreement before nontrivial implementation (multiple affected files, competing approaches, or unclear requirements). Use the runtime-supported planning workflow; Claude-specific plan-mode tools do not apply here. Existing approval to implement a concrete proposal is agreement; do not ask again for reversible work within that scope. Break work into phases, identify risks and affected files. Red flags: "I'll plan as I go" and "I already explored, that counts as planning." Research is not an agreed plan.
+1. **Research.** Before implementation, search relevant existing code for reuse and report what already exists in one line. For dependency-specific work, use `search-first` to check installed library skills and official documentation; consult registries when selecting or changing dependencies. For read-only answers, research only missing or stale evidence.
+2. **Plan.** State a brief approach, affected paths, and proof before editing. Obtain agreement for unresolved material tradeoffs, unclear requirements, or consequential architecture. Clear, authorized reversible work within established contracts proceeds directly; file count alone does not require a separate planning workflow. Use the runtime-supported planning workflow when needed; Claude-specific plan-mode tools do not apply here. Existing approval of a concrete proposal is agreement. Phase work when dependencies require it; research alone is not agreement.
    - **Assumptions.** State assumptions that materially affect the result. Resolve choices within delegated authority; ask only when a decision affecting scope, correctness, or reversibility exceeds it.
    - **Success criteria.** Translate the request into observable success criteria and identify how each will be verified before implementation.
    - **Execution context.** Identify the code paths touched and classify each as interactive, request/response, background, startup, test-only, or batch. State what calls it, how often it can run, and what blocks while it runs.
@@ -82,7 +81,7 @@ For session retrospectives, use `reflect` to select durable lessons and their ex
 
 ## Decision discipline
 
-Before implementing CI, automation, agent workflows, security-sensitive code, or user-visible generated output, define the decision frame explicitly:
+When adding or changing execution authority, ownership boundaries, or failure behavior in CI, automation, agent workflows, security-sensitive code, or generated-output publishing, define the affected decisions below. Reuse established decisions for local fixes and routine outputs:
 
 - **Execution authority.** What code runs, where it runs, with which credentials/permissions, and which source revision it is allowed to execute from.
 - **Ownership boundaries.** Which layer owns orchestration, deterministic logic, AI synthesis, persistence, publishing, cleanup, and error handling.

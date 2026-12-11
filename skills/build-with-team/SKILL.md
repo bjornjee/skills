@@ -44,16 +44,20 @@ none can. Missing technical inputs never authorize replacing the required outcom
 
 ## 2. Establish the architecture
 
+For a local fix within established contracts, reuse the architecture and proceed
+under the applicable verification profile; reopen only decisions invalidated by evidence.
+
 For a new application or consequential redesign, read the
 [architecture guidance](references/architecture.md). Present the responsibilities,
 reuse decisions, important contracts, alternatives, and uncertain assumptions, with
-the first slice that can test them. Include a responsibility/data-flow diagram;
-prefer ImageGen unless the user requests another format, and verify its labels and
-relationships against the written decisions. If unavailable, explain and provide
-a readable text diagram. Ordinary local changes need no new architecture ceremony.
+the first slice that can test them. For that new design, include a responsibility/
+data-flow diagram. Prefer ImageGen for technical architecture diagrams, including
+settled redraws, unless the user requests another format. For a settled redraw, reuse
+agreed decisions. Verify labels and relationships against the written decisions.
+If ImageGen is unavailable, explain and provide a readable text diagram.
 
-Resolve user-owned tradeoffs and obtain architecture agreement before dependent
-implementation; reuse agreement already given. Approval authorizes autonomous delivery
+For a new application or consequential redesign, resolve user-owned tradeoffs and
+obtain architecture agreement before dependent implementation; reuse agreement already given. Approval authorizes autonomous delivery
 within the agreed intent, scope, and permissions. Derive connected user journeys and
 acceptance criteria from that intent and the app's purpose, including consequential
 recovery and preservation behavior; use them to allocate work and verify outcomes.
@@ -89,8 +93,11 @@ If acceptance is established and no consequential uncertainty remains, proceed w
 the applicable core verification profile; do not invent an experiment or dataset.
 Identify the uncertainty whose failure would invalidate the product or cause the
 most dependent rework. Establish a bounded representative slice before expanding
-implementation around it. Specify representative inputs, independently justified
-expected outcomes, acceptance criteria, and a budget or stopping condition.
+implementation around it. For integration work, establish the intended application,
+target, request path, and observation/control scope before expanding a harness.
+Report a harness mismatch rather than changing the product to fit it. Specify
+representative inputs, independently justified expected outcomes, acceptance criteria,
+and a budget or stopping condition.
 Apply the relevant domain guidance; distinguish capability evidence from workflow
 fixtures. Synthetic examples and passing unit tests do not establish domain accuracy.
 

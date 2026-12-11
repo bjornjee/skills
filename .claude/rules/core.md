@@ -11,9 +11,6 @@ Follow the runtime's instruction precedence. Core doctrine owns always-on guaran
 ## First principles (what to value)
 
 - **KISS.** Simplest thing that works. No premature abstraction. Three clear lines beat one extracted helper.
-  - Don't introduce a service layer for in-memory CRUD. Routes calling a store directly is fine until the logic warrants extraction.
-  - Don't create a custom exception class when `HTTPException(404)` (or your framework's equivalent) already does the job.
-  - Don't add `ruff`, `mypy`, `pre-commit`, `Makefile`, or CI configs unless the brief asks. Add them when you actually need them.
   - Simple must still be bounded under the real workload. Prefer direct code, but do not confuse fewer lines with acceptable cost.
 - **DRY.** Shared logic in shared packages. Constants/types defined once and imported. Copy-paste means extract.
 - **No just-in-case code.** No feature flags, backwards-compat shims, or fallbacks unless tied to an explicit migration.
@@ -40,9 +37,11 @@ Follow the runtime's instruction precedence. Core doctrine owns always-on guaran
 
 ## Workflow phases (in what order)
 
+**Task scope.** For simple explanations, status replies, or settled design redraws, reuse supplied current decisions and verify only missing or stale facts. Return the requested artifact; revisit design only if requested or invalidated by new evidence. Requested code reviews and new or consequential architecture follow their applicable workflows and gates. Apply relevant skill guidance; keep read-only work read-only. Follow the applicable skill and requested diagram format. Reuse an already-authorized, supported per-task reasoning profile; otherwise answer directly with current settings. Do not ask for new approval for routine replies or silently change models or global settings. Preserve all applicable review, CI, safety, and approval gates.
+
 0. **Worktree.** For authorized modifications beyond a single-line fix, reuse an existing linked worktree or create one from the repository’s discovered default branch; do not edit or stage those changes in the source checkout. An authorized single-line fix may use the source checkout unless project instructions require isolation. Do not create nested worktrees. Read-only audits and advice require no worktree and imply no permission to edit or commit. The optional agent-dashboard workflow is not a prerequisite for ordinary Git worktrees.
 
-1. **Research.** Use the built-in `Explore` agent for any non-trivial codebase question. Search the existing repo, library docs, and package registries before writing anything new. For dependency-specific work, use `search-first` to check installed library skills and the applicable official documentation. Output: a one-line "what already exists" answer.
+1. **Research.** Use the built-in `Explore` agent for a nontrivial unresolved codebase question. Before implementation, search relevant existing code for reuse and report what already exists in one line. For dependency-specific work, use `search-first` to check installed library skills and official documentation; consult registries when selecting or changing dependencies. For read-only answers, research only missing or stale evidence.
 
    Symptoms you're about to skip this wrongly:
    - "I already know this codebase."
@@ -50,13 +49,13 @@ Follow the runtime's instruction precedence. Core doctrine owns always-on guaran
    - "`Explore` is overkill for one question."
    - You're about to write code without having read the existing entry point.
 
-2. **Plan.** State affected paths, execution context (path class, caller, frequency, and what blocks), scale shape, verification profile, reversibility, and the three blast radii before editing. For nontrivial implementation (multiple affected files, competing approaches, or unclear requirements), use `EnterPlanMode` and `ExitPlanMode` to present the plan and obtain agreement before implementation. A hidden `Plan` agent is not this user-visible workflow. An already-approved concrete proposal authorizes its reversible implementation without re-entering plan mode or requesting the same approval again. If the user requests plan mode, use it. Read-only audits do not imply edits. Ask only for unresolved material choices or irreversible actions not already authorized.
+2. **Plan.** State a brief approach, affected paths, and proof before editing. For unresolved material tradeoffs, unclear requirements, or consequential architecture, use `EnterPlanMode` and `ExitPlanMode` to present the plan and obtain agreement before implementation. Clear, authorized reversible work within established contracts proceeds directly; file count alone does not require a separate planning workflow. A hidden `Plan` agent is not this user-visible workflow. An already-approved concrete proposal authorizes its reversible implementation without re-entering plan mode or requesting the same approval again. If the user requests plan mode, use it. Read-only audits do not imply edits. Ask only for unresolved material choices or irreversible actions not already authorized. For runtime changes, identify execution context (path class, caller, frequency, and what blocks), scale shape, verification profile, reversibility, and the three blast radii.
 
    - **Assumptions.** State assumptions that materially affect the result. Resolve choices within delegated authority; ask only when a decision affecting scope, correctness, or reversibility exceeds it.
    - **Success criteria.** Translate the request into observable success criteria and identify how each will be verified before implementation.
 
    <HARD-GATE>
-   Do not begin nontrivial implementation without an agreed plan. Use the plan-mode workflow above unless a concrete proposal is already approved.
+   Obtain required agreement on material tradeoffs, unclear requirements, or consequential architecture before dependent implementation. Use the plan-mode workflow above unless a concrete proposal is already approved.
    </HARD-GATE>
 
    Red flags: "I'll plan as I go" and "I already explored, that counts as planning." Research supplies evidence; it does not replace agreement on the approach.
@@ -146,7 +145,7 @@ For session retrospectives, use `reflect` to select durable lessons and their ex
 
 ## Decision discipline
 
-Before implementing CI, automation, agent workflows, security-sensitive code, or user-visible generated output, define the decision frame explicitly:
+When adding or changing execution authority, ownership boundaries, or failure behavior in CI, automation, agent workflows, security-sensitive code, or generated-output publishing, define the affected decisions below. Reuse established decisions for local fixes and routine outputs:
 
 - **Execution authority.** What code runs, where it runs, with which credentials/permissions, and which source revision it is allowed to execute from.
 - **Ownership boundaries.** Which layer owns orchestration, deterministic logic, AI synthesis, persistence, publishing, cleanup, and error handling.
@@ -181,7 +180,7 @@ Spawn without waiting for the user to ask:
 | Trigger | Agent / tool | Source |
 |---|---|---|
 | Codebase research / multi-area search before planning | `Explore` | Claude Code built-in |
-| Nontrivial implementation without an already-approved concrete proposal, or user requests plan mode | `EnterPlanMode` / `ExitPlanMode` per Phase 2 | Claude Code built-in |
+| Implementation requiring agreement under Phase 2, or user requests plan mode | `EnterPlanMode` / `ExitPlanMode` per Phase 2 | Claude Code built-in |
 | New feature, bug fix, or refactor (any stack) | `tdd-guide` proportional-proof guide | bjornjee-skills |
 | Go file edited | `go-reviewer-strict` | bjornjee-skills |
 | Python file edited | `python-reviewer-strict` | bjornjee-skills |
