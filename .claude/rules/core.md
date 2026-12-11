@@ -178,6 +178,8 @@ If implementation requires more than two corrective iterations in the same area,
 
 Spawn without waiting for the user to ask:
 
+For simple explanations, status replies, or redraws of an agreed design, use supplied current decisions and verify only missing or stale facts. Return the requested artifact without reopening architecture or starting an implementation workflow. Mermaid suffices for a simple diagram; explicit image requests use ImageGen. Use lighter reasoning only when authorized and supported by the runtime; do not silently change models or global settings. Implementation retains all applicable review, CI, safety, and approval gates.
+
 | Trigger | Agent / tool | Source |
 |---|---|---|
 | Codebase research / multi-area search before planning | `Explore` | Claude Code built-in |

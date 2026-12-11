@@ -34,10 +34,14 @@ instructions and concrete code context as required by the runtime. A separate
 assignment document is unnecessary. Workers are not alone in the checkout; preserve
 others' changes and route ownership conflicts to the coordinator.
 
-Default to one assignment and one completion report: changes, proof, and open issues.
-Do not relay routine acknowledgments or peer debate. Escalate only a blocker,
-required out-of-scope change, or evidence invalidating the assignment; include a
-recommended resolution and continue unaffected work.
+Default to one assignment and one concise current-state completion report: changes,
+proof, and open issues. Reuse that handoff; refresh only facts affected by owner
+completion, relevant activity, or an authorized monitoring interval. Avoid repeated
+full-history or unchanged status/comment fetches; retain authorized monitoring and
+fresh final head, comment/review-thread, and required CI checks. Do not relay routine
+acknowledgments or peer debate. Escalate only a blocker, required out-of-scope change,
+or evidence invalidating the assignment; include a recommended resolution and
+continue unaffected work.
 
 If clarification repeats, fix the assignment rather than repeating messages. If
 ownership overlaps or a worker fails, inspect partial work and confirm the old

@@ -89,8 +89,11 @@ If acceptance is established and no consequential uncertainty remains, proceed w
 the applicable core verification profile; do not invent an experiment or dataset.
 Identify the uncertainty whose failure would invalidate the product or cause the
 most dependent rework. Establish a bounded representative slice before expanding
-implementation around it. Specify representative inputs, independently justified
-expected outcomes, acceptance criteria, and a budget or stopping condition.
+implementation around it. For integration work, establish the intended application,
+target, request path, and observation/control scope before expanding a harness.
+Report a harness mismatch rather than changing the product to fit it. Specify
+representative inputs, independently justified expected outcomes, acceptance criteria,
+and a budget or stopping condition.
 Apply the relevant domain guidance; distinguish capability evidence from workflow
 fixtures. Synthetic examples and passing unit tests do not establish domain accuracy.
 

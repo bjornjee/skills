@@ -106,6 +106,8 @@ If implementation requires more than two corrective iterations in the same area,
 
 Invoke the matching skill from `~/.agents/skills/` proactively — don't wait to be asked:
 
+For simple explanations, status replies, or redraws of an agreed design, use supplied current decisions and verify only missing or stale facts. Return the requested artifact without reopening architecture or starting an implementation workflow. Mermaid suffices for a simple diagram; explicit image requests use ImageGen. Use lighter reasoning only when authorized and supported by the runtime; do not silently change models or global settings. Implementation retains all applicable review, CI, safety, and approval gates.
+
 - **Before writing custom code** → `search-first` (check if a library/pattern already solves it).
 - **Before destructive ops** (rm, force-push, drop table, etc.) → the destructive-command guardrails section in `terminal-ops`.
 - **Go file edited** → `golang-patterns` + `golang-testing`.
