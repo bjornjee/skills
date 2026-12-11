@@ -40,9 +40,11 @@ Follow the runtime's instruction precedence. Core doctrine owns always-on guaran
 
 ## Workflow phases (in what order)
 
+**Task scope.** For simple explanations, status replies, and redraws of an agreed design, reuse supplied current decisions and verify only missing or stale facts. Return the requested artifact; revisit design only when requested or when new evidence invalidates it. Keep read-only work read-only. Mermaid suffices for a settled diagram; explicit image requests use ImageGen. Use lighter reasoning only when authorized and supported by the runtime; never silently change models or global settings. Authorized implementation retains all applicable review, CI, safety, and approval gates.
+
 0. **Worktree.** For authorized modifications beyond a single-line fix, reuse an existing linked worktree or create one from the repository’s discovered default branch; do not edit or stage those changes in the source checkout. An authorized single-line fix may use the source checkout unless project instructions require isolation. Do not create nested worktrees. Read-only audits and advice require no worktree and imply no permission to edit or commit. The optional agent-dashboard workflow is not a prerequisite for ordinary Git worktrees.
 
-1. **Research.** Use the built-in `Explore` agent for any non-trivial codebase question. Search the existing repo, library docs, and package registries before writing anything new. For dependency-specific work, use `search-first` to check installed library skills and the applicable official documentation. Output: a one-line "what already exists" answer.
+1. **Research.** Use the built-in `Explore` agent for a nontrivial unresolved codebase question. Before implementation, search relevant existing code for reuse and report what already exists in one line. For dependency-specific work, use `search-first` to check installed library skills and official documentation; consult registries when selecting or changing dependencies. For read-only answers, research only missing or stale evidence.
 
    Symptoms you're about to skip this wrongly:
    - "I already know this codebase."
@@ -177,8 +179,6 @@ If implementation requires more than two corrective iterations in the same area,
 ## Agent dispatch (who to delegate to)
 
 Spawn without waiting for the user to ask:
-
-For simple explanations, status replies, or redraws of an agreed design, use supplied current decisions and verify only missing or stale facts. Return the requested artifact without reopening architecture or starting an implementation workflow. Mermaid suffices for a simple diagram; explicit image requests use ImageGen. Use lighter reasoning only when authorized and supported by the runtime; do not silently change models or global settings. Implementation retains all applicable review, CI, safety, and approval gates.
 
 | Trigger | Agent / tool | Source |
 |---|---|---|

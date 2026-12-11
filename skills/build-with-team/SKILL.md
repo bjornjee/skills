@@ -47,10 +47,12 @@ none can. Missing technical inputs never authorize replacing the required outcom
 For a new application or consequential redesign, read the
 [architecture guidance](references/architecture.md). Present the responsibilities,
 reuse decisions, important contracts, alternatives, and uncertain assumptions, with
-the first slice that can test them. Include a responsibility/data-flow diagram;
-prefer ImageGen unless the user requests another format, and verify its labels and
-relationships against the written decisions. If unavailable, explain and provide
-a readable text diagram. Ordinary local changes need no new architecture ceremony.
+the first slice that can test them. For that new design, include a responsibility/
+data-flow diagram; prefer ImageGen unless the user requests another format. For a
+settled redraw, reuse agreed decisions and use Mermaid unless another format is
+requested; explicit image requests use ImageGen. Verify labels and relationships
+against the written decisions. If ImageGen is unavailable, explain and provide a
+readable text diagram. Ordinary local changes need no new architecture ceremony.
 
 Resolve user-owned tradeoffs and obtain architecture agreement before dependent
 implementation; reuse agreement already given. Approval authorizes autonomous delivery
