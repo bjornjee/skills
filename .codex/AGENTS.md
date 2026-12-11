@@ -11,9 +11,6 @@ Follow the runtime's instruction precedence. Core doctrine owns always-on guaran
 ## First principles (what to value)
 
 - **KISS.** Simplest thing that works. No premature abstraction. Three clear lines beat one extracted helper.
-  - Don't introduce a service layer for in-memory CRUD. Routes calling a store directly is fine until the logic warrants extraction.
-  - Don't create a custom exception class when `HTTPException(404)` (or the equivalent in your framework) already does the job.
-  - Don't add `ruff`, `mypy`, `pre-commit`, `Makefile`, or CI configs unless the brief asks. Add them when you actually need them.
   - Simple must still be bounded under the real workload. Prefer direct code, but do not confuse fewer lines with acceptable cost.
 - **DRY.** Shared logic in shared packages. Constants/types defined once and imported. Copy-paste means extract.
 - **No just-in-case code.** No feature flags, backwards-compat shims, or fallbacks unless tied to an explicit migration.
